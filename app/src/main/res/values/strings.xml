@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">CipherChat</string>
+    <string name="made_by_credit">Made by Puneet Dhiman</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="e2ee_protocol_badge">ECDH P-256 · AES-256-GCM</string>
+    <string name="notif_channel_messages">Encrypted Messages</string>
+    <string name="notif_channel_calls">Voice &amp; Video Calls</string>
+    <string name="notif_channel_requests">Friend Requests</string>
+    <string name="phone_auth_console_note">SMS OTP verification requires enabling Phone Auth in Firebase Console. Saving your number links its SHA-256 hash privately for contact sync without exposing your raw number.</string>
+</resources>

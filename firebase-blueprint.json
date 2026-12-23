@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "DirectoryProfile": {
+      "title": "Directory Profile",
+      "description": "Public discoverable profile containing E2EE public key and non-PII metadata",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user" },
+        "displayName": { "type": "string", "description": "Public display name" },
+        "handle": { "type": "string", "description": "Lowercase unique @handle without @" },
+        "bio": { "type": "string", "description": "Short about/status line" },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL" },
+        "avatarColor": { "type": "string", "description": "Hex accent color for initials avatar" },
+        "publicKey": { "type": "string", "description": "Base64-encoded X.509 EC P-256 public key for ECDH" },
+        "safetyFingerprint": { "type": "string", "description": "Formatted SHA-256 safety number fingerprint" },
+        "presenceStatus": { "type": "string", "enum": ["ONLINE", "AWAY", "OFFLINE"] },
+        "hideLastSeen": { "type": "boolean", "description": "Whether last seen is masked" },
+        "phoneHash": { "type": "string", "description": "Optional SHA-256 hash of normalized phone number" },
+        "lastSeenAt": { "type": "string", "format": "date-time", "description": "Server timestamp of last activity" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "handle", "avatarColor", "publicKey", "safetyFingerprint", "presenceStatus", "hideLastSeen", "createdAt", "updatedAt"]
+    },
+    "HandleLookup": {
+      "title": "Handle Lookup",
+      "description": "Exact-match handle index mapping lowercase handle to UID",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "PhoneHashLookup": {
+      "title": "Phone Hash Lookup",
+      "description": "Exact-match SHA-256 phone hash index mapping hash to UID",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "PrivateUserInfo": {
+      "title": "Private User Info",
+      "description": "Owner-only PII and advanced privacy controls",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "phoneVerified": { "type": "boolean" },
+        "readReceipts": { "type": "boolean" },
+        "showLastSeen": { "type": "boolean" },
+        "typingIndicators": { "type": "boolean" },
+        "screenshotBlock": { "type": "boolean" },
+        "appLockEnabled": { "type": "boolean" },
+        "disappearingHours": { "type": "integer" },
+        "pushAlertsEnabled": { "type": "boolean" },
+        "hideNotificationPreview": { "type": "boolean" },
+        "lowDataMode": { "type": "boolean" },
+        "blockedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "phoneVerified", "readReceipts", "showLastSeen", "typingIndicators", "screenshotBlock", "appLockEnabled", "disappearingHours", "pushAlertsEnabled", "hideNotificationPreview", "lowDataMode", "blockedUids", "createdAt", "updatedAt"]
+    },
+    "GuiPreferences": {
+      "title": "GUI Preferences",
+      "description": "Owner-only extreme GUI customization preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "themeMode": { "type": "string", "enum": ["SYSTEM", "LIGHT", "DARK"] },
+        "amoledBlack": { "type": "boolean" },
+        "accentPalette": { "type": "string", "enum": ["EMERALD", "COBALT", "AMBER", "VIOLET", "ROSE"] },
+        "bubbleRadiusDp": { "type": "integer" },
+        "fontScale": { "type": "number" },
+        "compactMode": { "type": "boolean" },
+        "wallpaperStyle": { "type": "string", "enum": ["TOPO", "SOLID", "DOTS"] },
+        "showSafetyBadges": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "themeMode", "amoledBlack", "accentPalette", "bubbleRadiusDp", "fontScale", "compactMode", "wallpaperStyle", "showSafetyBadges", "createdAt", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "Friend Request",
+      "description": "Peer-to-peer friend request between two users",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "toUid": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "fromName": { "type": "string" },
+        "fromHandle": { "type": "string" },
+        "fromAvatarColor": { "type": "string" },
+        "toName": { "type": "string" },
+        "toHandle": { "type": "string" },
+        "toAvatarColor": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "DECLINED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "participantUids", "fromName", "fromHandle", "fromAvatarColor", "toName", "toHandle", "toAvatarColor", "status", "createdAt", "updatedAt"]
+    },
+    "Chat": {
+      "title": "Chat Thread",
+      "description": "1:1 end-to-end encrypted conversation metadata",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "memberNames": { "type": "object" },
+        "memberHandles": { "type": "object" },
+        "memberAvatarColors": { "type": "object" },
+        "memberPublicKeys": { "type": "object" },
+        "lastMessageCiphertext": { "type": "string" },
+        "lastMessageIv": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["TEXT", "VOICE", "CALL_LOG", "SYSTEM"] },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadCounts": { "type": "object" },
+        "typingUids": { "type": "array" },
+        "disappearingHours": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "memberNames", "memberHandles", "memberAvatarColors", "memberPublicKeys", "lastMessageType", "lastMessageSenderId", "unreadCounts", "typingUids", "disappearingHours", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Encrypted Message",
+      "description": "E2EE message or encrypted voice note inside a chat",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "messageType": { "type": "string", "enum": ["TEXT", "VOICE", "CALL_LOG", "SYSTEM"] },
+        "ciphertext": { "type": "string" },
+        "iv": { "type": "string" },
+        "encryptionAlgo": { "type": "string" },
+        "voiceDurationSec": { "type": "integer" },
+        "voiceWaveform": { "type": "array" },
+        "voiceAudioBase64": { "type": "string" },
+        "replyToMessageId": { "type": "string" },
+        "replyPreviewCiphertext": { "type": "string" },
+        "replyPreviewIv": { "type": "string" },
+        "reactions": { "type": "object" },
+        "deliveryStatus": { "type": "string", "enum": ["SENT", "DELIVERED", "READ"] },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderId", "memberUids", "messageType", "ciphertext", "iv", "encryptionAlgo", "reactions", "deliveryStatus", "createdAt", "updatedAt"]
+    },
+    "CallRecord": {
+      "title": "Call Signal Record",
+      "description": "Real-time voice and video call signaling record",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "callerName": { "type": "string" },
+        "callerAvatarColor": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "calleeAvatarColor": { "type": "string" },
+        "callType": { "type": "string", "enum": ["VOICE", "VIDEO"] },
+        "status": { "type": "string", "enum": ["RINGING", "ACCEPTED", "DECLINED", "ENDED", "MISSED"] },
+        "durationSec": { "type": "integer" },
+        "encrypted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "calleeId", "memberUids", "callerName", "callerAvatarColor", "calleeName", "calleeAvatarColor", "callType", "status", "durationSec", "encrypted", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/directory/{userId}": {
+      "schema": { "$ref": "#/entities/DirectoryProfile" },
+      "description": "Public non-PII user directory cards with E2EE public keys"
+    },
+    "/handles/{handle}": {
+      "schema": { "$ref": "#/entities/HandleLookup" },
+      "description": "Exact-match lowercase handle lookup documents"
+    },
+    "/phone_hashes/{phoneHash}": {
+      "schema": { "$ref": "#/entities/PhoneHashLookup" },
+      "description": "Exact-match SHA-256 phone hash lookup documents for privacy-preserving contact sync"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateUserInfo" },
+      "description": "Owner-only PII and privacy settings"
+    },
+    "/users/{userId}/preferences/{docId}": {
+      "schema": { "$ref": "#/entities/GuiPreferences" },
+      "description": "Owner-only GUI customization preferences"
+    },
+    "/friend_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Friend requests scoped to participantUids"
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/Chat" },
+      "description": "1:1 encrypted chat conversations"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Denormalized encrypted messages and voice notes"
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallRecord" },
+      "description": "Voice and video call signaling and history"
+    }
+  }
+}

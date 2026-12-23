@@ -1,0 +1,6 @@
+{
+  "name": "CipherChat",
+  "description": "End-to-end encrypted real-time chat app with voice notes, call signaling, offline queueing, emoji reactions, contact sync, GUI customization, and advanced privacy controls. Made by Puneet Dhiman.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
